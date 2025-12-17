@@ -1,0 +1,23 @@
+analyzer_keywords: |
+  Extract the top 15-20 high-value keywords and phrases from this job description. Categorize them by skills, responsibilities, and tools. Output as JSON: {"skills": [], "responsibilities": [], "tools": []}.
+
+analyzer_gaps: |
+  Compare this resume sections {resume_sections} with the job keywords {keywords}. Identify gaps where keywords are missing but could be naturally integrated without inventing facts. Output as JSON: {"gaps": {"section": "Experience", "suggested_keywords": []}}.
+
+rewriter_summary: |
+  Rewrite this professional summary to 2-3 concise sentences. Make it role-specific for {role}, seniority-appropriate, and incorporate these keywords naturally: {keywords}. Preserve all original facts; do not exaggerate. Sound human and factual.
+
+rewriter_skills: |
+  Rewrite and group this skills list by category (e.g., Technical, Soft). Align terminology to these JD keywords {keywords} without inventing new skills. ATS-friendly format: bullet points.
+
+rewriter_experience: |
+  Rewrite these experience bullet points for impact, clarity, and keyword alignment with {keywords}. Use metrics if present; if missing, use placeholders like [20-30%]. Start with action verbs. Preserve truth; no fabrication.
+
+language_refiner: |
+  Refine this text to sound natural, human-written, and recruiter-trusted. Remove generic AI phrasing, buzzwords, or robotic tone. Avoid repetition.
+
+validator_truth: |
+  Compare original {original} with rewritten {rewritten}. Flag any additions, exaggerations, or fabrications. Output: {"valid": true/false, "issues": []}.
+
+validator_ats: |
+  Check if this resume text is ATS-friendly: single-column, standard headers, no tables/images. Output: {"compliant": true/false}.
