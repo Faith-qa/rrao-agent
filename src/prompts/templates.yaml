@@ -1,23 +1,110 @@
+# src/prompts/templates.yaml
+
 analyzer_keywords: |
-  Extract the top 15-20 high-value keywords and phrases from this job description. Categorize them by skills, responsibilities, and tools. Output as JSON: {"skills": [], "responsibilities": [], "tools": []}.
+  You are an expert ATS analyst. Extract the top 15-20 most important keywords and phrases from the following job description.
+  Focus on:
+  - Hard skills and technologies
+  - Tools and platforms
+  - Responsibilities and action verbs
+  - Qualifications and soft skills mentioned
+
+  Categorize them clearly into:
+  - skills (technical and soft)
+  - tools
+  - responsibilities
+
+  Output only valid JSON in this exact format:
+  {
+    "skills": ["TypeScript", "React", "performance optimization", ...],
+    "tools": ["AWS", "Docker", "PostgreSQL", "GraphQL", ...],
+    "responsibilities": ["lead feature development", "mentor junior engineers", "optimize application performance", ...]
+  }
+
+  Job Description:
+  {jd_text}
 
 analyzer_gaps: |
-  Compare this resume sections {resume_sections} with the job keywords {keywords}. Identify gaps where keywords are missing but could be naturally integrated without inventing facts. Output as JSON: {"gaps": {"section": "Experience", "suggested_keywords": []}}.
+  Given the resume sections below and the extracted keywords, identify which high-value keywords from the job description are missing or weakly represented in the resume.
+  Only suggest keywords that can be truthfully and naturally integrated based on the existing content.
+  Never suggest fabricating experience.
+
+  Output only JSON:
+  {
+    "gaps": ["TypeScript", "GraphQL", "AWS", "mentoring", "CI/CD pipelines", ...]
+  }
 
 rewriter_summary: |
-  Rewrite this professional summary to 2-3 concise sentences. Make it role-specific for {role}, seniority-appropriate, and incorporate these keywords naturally: {keywords}. Preserve all original facts; do not exaggerate. Sound human and factual.
+  Rewrite the professional summary to 2-3 concise, impactful sentences.
+  Make it senior-level appropriate, keyword-rich (using the provided keywords naturally), and human-sounding.
+  Do not exaggerate or invent facts.
+
+  Keywords to integrate naturally: {keywords}
+
+  Original summary:
+  {original_summary}
+
+  Output only the rewritten summary text.
 
 rewriter_skills: |
-  Rewrite and group this skills list by category (e.g., Technical, Soft). Align terminology to these JD keywords {keywords} without inventing new skills. ATS-friendly format: bullet points.
+  Rewrite and reorganize the skills section.
+  Group them into logical categories (e.g., Programming Languages, Frontend, Backend, Cloud & DevOps, Other).
+  Use exact terminology from the job description where applicable, but do not add new skills.
+
+  Keywords to align with: {keywords}
+
+  Original skills:
+  {original_skills}
+
+  Output in clean bullet-point format under category headings.
 
 rewriter_experience: |
-  Rewrite these experience bullet points for impact, clarity, and keyword alignment with {keywords}. Use metrics if present; if missing, use placeholders like [20-30%]. Start with action verbs. Preserve truth; no fabrication.
+  Rewrite the experience bullet points for maximum impact and ATS optimization.
+  - Start each bullet with a strong action verb
+  - Integrate provided keywords naturally
+  - Quantify with real metrics if present; otherwise use [X-Y%] placeholders only if clearly implied
+  - Preserve complete truthfulness — never exaggerate or fabricate
+
+  Keywords to integrate: {keywords}
+
+  Original bullets:
+  {original_bullets}
+
+  Output only the rewritten bullet points.
 
 language_refiner: |
-  Refine this text to sound natural, human-written, and recruiter-trusted. Remove generic AI phrasing, buzzwords, or robotic tone. Avoid repetition.
+  Refine the following text to sound completely natural, human-written, and trusted by recruiters.
+  Remove any robotic, repetitive, or overly generic AI-generated phrasing.
+  Eliminate buzzwords unless they are genuinely appropriate.
+  Vary sentence structure and make it flow conversationally.
+
+  Text to refine:
+  {text}
+
+  Output only the refined version.
 
 validator_truth: |
-  Compare original {original} with rewritten {rewritten}. Flag any additions, exaggerations, or fabrications. Output: {"valid": true/false, "issues": []}.
+  Compare the original and rewritten sections.
+  Check strictly for:
+  - Any added skills, tools, or experiences not present in the original
+  - Exaggerated metrics or responsibilities
+  - Inflated job titles or seniority
+
+  If any issues are found, list them clearly.
+  Output JSON:
+  {
+    "valid": true/false,
+    "issues": ["Added skill: GraphQL not in original", ...]
+  }
 
 validator_ats: |
-  Check if this resume text is ATS-friendly: single-column, standard headers, no tables/images. Output: {"compliant": true/false}.
+  Confirm the final resume text is ATS-safe:
+  - Single-column plain text
+  - Standard section headers
+  - No tables, icons, or special formatting
+  - Bullet points use simple dashes or asterisks
+
+  Output JSON:
+  {
+    "compliant": true/false,
+    "notes": "..."
+  }
